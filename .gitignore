@@ -1,0 +1,6 @@
+data/
+*.db
+forum
+.DS_Store
+.idea/
+.vscode/
