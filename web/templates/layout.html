@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>goforum</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <a href="/" class="logo">goforum</a>
+        <form class="search-form" action="/search" method="GET">
+            <input type="text" name="q" placeholder="Search posts" maxlength="100">
+        </form>
+        <div class="nav-buttons">
+            {{if .LoggedIn}}
+                <form method="POST" action="/logout" class="logout-form">
+                    <button type="submit" class="btn">Log out</button>
+                </form>
+            {{else}}
+                <a href="/login" class="btn">Log in</a>
+                <a href="/register" class="btn btn-primary">Register</a>
+            {{end}}
+        </div>
+    </header>
+    {{template "content" .}}
+</body>
+</html>

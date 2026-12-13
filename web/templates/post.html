@@ -1,0 +1,59 @@
+{{define "content"}}
+<div class="home-container">
+    <h1>{{.Post.Title}}</h1>
+    <p class="post-meta">by {{.Post.Username}}</p>
+    <p>{{.Post.Content}}</p>
+    <div class="post-categories">
+        {{range .Post.Categories}}<span class="tag">{{.Name}}</span>{{end}}
+    </div>
+
+{{if .LoggedIn}}
+    <form method="POST" action="/post/react" class="reaction-form">
+        <input type="hidden" name="post_id" value="{{.Post.ID}}">
+        <button type="submit" name="value" value="1" class="react-btn {{if eq .Post.UserReaction 1}}active-like{{end}}">👍 {{.Post.Likes}}</button>
+        <button type="submit" name="value" value="-1" class="react-btn {{if eq .Post.UserReaction -1}}active-dislike{{end}}">👎 {{.Post.Dislikes}}</button>
+    </form>
+{{else}}
+    <div class="reaction-form">
+        <span class="react-count">👍 {{.Post.Likes}}</span>
+        <span class="react-count">👎 {{.Post.Dislikes}}</span>
+    </div>
+{{end}}
+
+    <h2>Comments</h2>
+    {{range .Comments}}
+<div class="comment-card" id="comment-{{.ID}}">
+    <p class="post-meta">{{.Username}}</p>
+    <p>{{.Content}}</p>
+    {{if $.LoggedIn}}
+        <form method="POST" action="/comment/react" class="reaction-form">
+            <input type="hidden" name="comment_id" value="{{.ID}}">
+            <input type="hidden" name="post_id" value="{{$.Post.ID}}">
+            <button type="submit" name="value" value="1" class="react-btn {{if eq .UserReaction 1}}active-like{{end}}">👍 {{.Likes}}</button>
+            <button type="submit" name="value" value="-1" class="react-btn {{if eq .UserReaction -1}}active-dislike{{end}}">👎 {{.Dislikes}}</button>
+        </form>
+    {{else}}
+        <div class="reaction-form">
+            <span class="react-count">👍 {{.Likes}}</span>
+            <span class="react-count">👎 {{.Dislikes}}</span>
+        </div>
+    {{end}}
+</div>
+    {{else}}
+        <p>No comments yet.</p>
+    {{end}}
+
+    {{if .LoggedIn}}
+        <form method="POST" action="/comment/create">
+            <input type="hidden" name="post_id" value="{{.Post.ID}}">
+            <div class="form-group">
+                <label>Add a comment</label>
+                <textarea name="content" maxlength="1000" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Comment</button>
+        </form>
+    {{else}}
+        <p class="auth-switch"><a href="/login">Log in</a> to comment.</p>
+    {{end}}
+</div>
+{{end}}

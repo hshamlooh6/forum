@@ -1,0 +1,48 @@
+{{define "content"}}
+<div class="home-container">
+    <div class="filter-bar">
+        <a href="/">All</a>
+        {{range .Categories}}
+            <a href="/?category={{.ID}}">{{.Name}}</a>
+        {{end}}
+        {{if .LoggedIn}}
+            <a href="/?filter=mine">My posts</a>
+            <a href="/?filter=liked">Liked posts</a>
+        {{end}}
+    </div>
+
+    {{if .Query}}
+        <p class="post-meta">Search results for "{{.Query}}"</p>
+    {{end}}
+
+    {{if .LoggedIn}}
+        <a href="/post/create" class="btn btn-primary">New post</a>
+    {{end}}
+
+    {{range .Posts}}
+        <div class="post-card" id="post-{{.ID}}">
+            <h2><a href="/post?id={{.ID}}">{{.Title}}</a></h2>
+            <p class="post-meta">by {{.Username}}</p>
+            <p>{{.Content}}</p>
+            <div class="post-categories">
+                {{range .Categories}}<span class="tag">{{.Name}}</span>{{end}}
+            </div>
+            {{if $.LoggedIn}}
+                <form method="POST" action="/post/react" class="reaction-form">
+                    <input type="hidden" name="post_id" value="{{.ID}}">
+                    <input type="hidden" name="redirect" value="home">
+                    <button type="submit" name="value" value="1" class="react-btn {{if eq .UserReaction 1}}active-like{{end}}">👍 {{.Likes}}</button>
+                    <button type="submit" name="value" value="-1" class="react-btn {{if eq .UserReaction -1}}active-dislike{{end}}">👎 {{.Dislikes}}</button>
+                </form>
+            {{else}}
+                <div class="reaction-form">
+                    <span class="react-count">👍 {{.Likes}}</span>
+                    <span class="react-count">👎 {{.Dislikes}}</span>
+                </div>
+            {{end}}
+        </div>
+    {{else}}
+        {{if .Query}}<p>No posts found.</p>{{else}}<p>No posts yet.</p>{{end}}
+    {{end}}
+</div>
+{{end}}
