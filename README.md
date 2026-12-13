@@ -103,5 +103,5 @@ Dockerfile                   container build
 
 | Name | What they built |
 | --- | --- |
-| [Teammate name] | Project foundation, registration and login, sessions and middleware, database setup, Docker |
-| [Your name] | Posts, categories, comments, likes and dislikes, filters, search, templates and styling, tests |
+| Jassim Aljaber | Project foundation, registration and login, sessions and middleware, database setup, Docker |
+| Hussain Shamlooh | Posts, categories, comments, likes and dislikes, filters, search, templates and styling, tests |
